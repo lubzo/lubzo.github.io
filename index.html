@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timothy M. Lubega — Research Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #14171a;
+            --paper: #ece8df;
+            --paper-dim: #b9b6ad;
+            --rule: #2c3033;
+            --ochre: #cc9a3d;
+            --ochre-dim: #8a7343;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 6rem;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 3rem 1.25rem 4rem;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+
+        header {
+            animation: rise 0.6s ease-out;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            header {
+                animation: none;
+            }
+        }
+
+        h1 {
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            font-size: 2.1rem;
+            margin: 0 0 0.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            color: var(--ochre);
+            font-size: 1.05rem;
+            margin: 0 0 1.6rem;
+            font-family: 'Source Serif 4', serif;
+            font-style: italic;
+        }
+
+        .bio {
+            color: var(--paper-dim);
+            max-width: 54ch;
+            margin: 0 0 1.4rem;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.2rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .links a {
+            color: var(--paper);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+            padding-bottom: 1px;
+        }
+
+        .links a:hover {
+            border-color: var(--ochre);
+            color: var(--ochre);
+        }
+
+        section+section {
+            margin-top: 3.5rem;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            margin-bottom: 1.4rem;
+        }
+
+        .entry {
+            display: grid;
+            grid-template-columns: 2.6rem 1fr;
+            gap: 0.25rem 1rem;
+            padding: 1.6rem 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .entry:last-child {
+            padding-bottom: 0;
+        }
+
+        .entry-index {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--ochre);
+            font-size: 0.85rem;
+            padding-top: 0.15rem;
+        }
+
+        .entry-body h2 {
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin: 0 0 0.15rem;
+        }
+
+        .entry-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--paper-dim);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .entry-body p {
+            margin: 0 0 0.8rem;
+            color: var(--paper);
+        }
+
+        .entry-body .findings {
+            color: var(--paper-dim);
+            font-size: 0.95rem;
+            margin: 0 0 0.9rem;
+        }
+
+        .entry-body .findings ul {
+            margin: 0.4rem 0 0;
+            padding-left: 1.2rem;
+        }
+
+        .entry-body .findings li {
+            margin-bottom: 0.4rem;
+        }
+
+        .entry-body a {
+            color: var(--paper);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+        }
+
+        .entry-body a:hover {
+            color: var(--ochre);
+            border-color: var(--ochre);
+        }
+
+        .entry-body .motivation {
+            color: var(--paper);
+            border-left: 2px solid var(--ochre-dim);
+            padding-left: 0.8rem;
+            margin: 0 0 1rem;
+            font-style: italic;
+        }
+
+        .tags {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--ochre-dim);
+            margin-bottom: 0.8rem;
+        }
+
+        .tags span:not(:last-child)::after {
+            content: "  ";
+        }
+
+        .entry-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+        }
+
+        .entry-links a {
+            color: var(--paper);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+        }
+
+        .entry-links a:hover {
+            border-color: var(--ochre);
+            color: var(--ochre);
+        }
+
+        .placeholder-note {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            border: 1px dashed var(--rule);
+            padding: 0.9rem 1rem;
+            border-radius: 3px;
+        }
+
+        .pub-entry {
+            padding: 1.4rem 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .pub-entry:last-child {
+            padding-bottom: 0;
+        }
+
+        .pub-entry h2 {
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 0 0 0.3rem;
+        }
+
+        .pub-venue {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .pub-entry p {
+            margin: 0 0 0.7rem;
+            color: var(--paper);
+        }
+
+        .pub-links {
+            display: flex;
+            gap: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .pub-links a {
+            color: var(--paper);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+        }
+
+        .pub-links a:hover {
+            border-color: var(--ochre);
+            color: var(--ochre);
+        }
+
+        .citation summary {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .citation summary:hover {
+            color: var(--ochre);
+        }
+
+        .citation pre {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: var(--paper-dim);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 0.8rem 1rem;
+            margin: 0.6rem 0 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid var(--rule);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--paper-dim);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        footer a {
+            color: var(--paper-dim);
+        }
+
+        footer a:hover {
+            color: var(--ochre);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--ochre);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <header>
+            <h1>Timothy M. Lubega</h1>
+            <p class="role">My Journey in Multilingual NLP, Speech, and Vision-Language Research</p>
+            <p class="bio">
+                I primarily focus on work for low-resource languages and underserved communities, particularly within low-data and compute-constrained settings.
+                This page is a running log of the work I encounter, reproduce or extend: each entry links to the code, the trained artifacts, and my findings.
+            </p>
+            <div class="links">
+                <a href="https://github.com/lubzo" target="_blank" rel="noopener">github</a>
+                <a href="https://huggingface.co/lubzo" target="_blank" rel="noopener">huggingface</a>
+                <a href="https://www.linkedin.com/in/timothylubega/" target="_blank" rel="noopener">linkedin</a>
+                <a href="publications.html">publications</a>
+            </div>
+        </header>
+
+        <section>
+            <div class="section-label">research log</div>
+
+            <div class="entry">
+                <div class="entry-index">01</div>
+                <div class="entry-body">
+                    <h2>Reproducing LoRA PEFT fine-tuning of Gemma Models for Marathi</h2>
+                    <span class="entry-date">2026</span>
+                    <div class="tags"><span>[gemma]</span><span>[lora]</span><span>[marathi]</span><span>[peft]</span></div>
+                    <p class="motivation">
+                        <strong>Motivation: Why Reproduce with a Cleaned Dataset?</strong><br>
+                        The original study (Khade et al., CHiPSAL 2025) fine-tuned Gemma models on a Marathi translation of the original Stanford Alpaca 52k dataset. However, Stanford Alpaca contains documented quality issues: hallucinations, factually contradictory answers, flawed maths, truncated code syntax errors, and empty or degenerate outputs. When machine-translated into a low-resource language like Marathi, these errors compound into ungrammatical phrasing and malformed token structures.<br><br>
+                        <strong>Research Question:</strong> Does fine-tuning on a cleaned dataset (<a href="https://huggingface.co/datasets/unsloth/alpaca-cleaned" target="_blank" rel="noopener"><code>unsloth/alpaca-cleaned</code></a>) translated to Marathi prevent capability degradation on reasoning benchmarks or improve performance compared to the original paper?
+                    </p>
+                    <div class="findings">
+                        <strong>Findings:</strong>
+                        <ul>
+                            <li><strong>Marathi Sentiment:</strong> In-language sentiment remained strong across the evaluated suite (85%-96% accuracy). Training on the cleaned dataset did not cause a sharp sentiment drop reported in the original paper for the newer Gemma 2 models, though base models already possessed strong initial multilingual sentiment understanding.</li>
+                            <li><strong>English Science Reasoning (ARC):</strong> Performance on complex English science reasoning (ARC-Challenge) declined across all evaluated models after Marathi adaptation. This indicates that dataset cleaning alone did not prevent performance loss on general source-language reasoning under our LoRA setup.</li>
+                            <li><strong>IndicXNLI (Inference):</strong> Scores across models remained consistently higher relative to the original paper's reported numbers, indicating better cross-lingual inference retention.</li>
+                            <li><strong>IndicCOPA (Causal Reasoning):</strong> Model accuracy hovered near 50% (the random chance baseline for a 2-choice task), showing that fine-tuning did not yield noticeable gains on this benchmark.</li>
+                        </ul>
+                    </div>
+                    <div class="entry-links">
+                        <a href="https://github.com/lubzo/gemma-marathi-lora-reproduction">code</a>
+                        <a href="https://huggingface.co/lubzo">models</a>
+                        <a href="https://huggingface.co/datasets/lubzo/marathi-alpaca-cleaned-translated">dataset</a>
+                        <a href="https://huggingface.co/spaces/lubzo/gemma-marathi-demo">demo</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section>
+            <div class="section-label">publications</div>
+            <p style="color: var(--paper-dim); font-size: 0.95rem; margin: 0;">
+                Peer-reviewed papers and conference publications are available on the <a href="publications.html">publications page →</a>
+            </p>
+        </section>
+
+        <footer>
+            <span>Updated 2026</span>
+            <span><a href="https://github.com/lubzo/lubzo.github.io">source of this page</a></span>
+        </footer>
+
+    </main>
+</body>
+
+</html>

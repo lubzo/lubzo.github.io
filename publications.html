@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timothy M. Lubega — Publications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #14171a;
+            --paper: #ece8df;
+            --paper-dim: #b9b6ad;
+            --rule: #2c3033;
+            --ochre: #cc9a3d;
+            --ochre-dim: #8a7343;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 6rem;
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 3rem 1.25rem 4rem;
+            }
+
+            body {
+                font-size: 16px;
+            }
+        }
+
+        header {
+            animation: rise 0.6s ease-out;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            header {
+                animation: none;
+            }
+        }
+
+        .back-nav {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .back-nav a {
+            color: var(--paper-dim);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+            padding-bottom: 1px;
+        }
+
+        .back-nav a:hover {
+            color: var(--ochre);
+            border-color: var(--ochre);
+        }
+
+        h1 {
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            font-size: 2.1rem;
+            margin: 0 0 0.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            color: var(--ochre);
+            font-size: 1.05rem;
+            margin: 0 0 1.6rem;
+            font-family: 'Source Serif 4', serif;
+            font-style: italic;
+        }
+
+        .bio {
+            color: var(--paper-dim);
+            max-width: 54ch;
+            margin: 0 0 2.5rem;
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            margin-bottom: 1.4rem;
+        }
+
+        .pub-entry {
+            padding: 1.4rem 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .pub-entry:last-child {
+            padding-bottom: 0;
+        }
+
+        .pub-entry h2 {
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin: 0 0 0.3rem;
+            line-height: 1.4;
+        }
+
+        .pub-venue {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .pub-entry p {
+            margin: 0 0 0.7rem;
+            color: var(--paper);
+        }
+
+        .pub-links {
+            display: flex;
+            gap: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .pub-links a {
+            color: var(--paper);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ochre-dim);
+        }
+
+        .pub-links a:hover {
+            border-color: var(--ochre);
+            color: var(--ochre);
+        }
+
+        .citation summary {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--paper-dim);
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .citation summary:hover {
+            color: var(--ochre);
+        }
+
+        .citation pre {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: var(--paper-dim);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 0.8rem 1rem;
+            margin: 0.6rem 0 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid var(--rule);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--paper-dim);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        footer a {
+            color: var(--paper-dim);
+        }
+
+        footer a:hover {
+            color: var(--ochre);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--ochre);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <header>
+            <div class="back-nav">
+                <a href="index.html">← research log</a>
+            </div>
+            <h1>Publications</h1>
+            <p class="role">Peer-Reviewed Papers & Articles</p>
+            <p class="bio">
+                Published works covering machine learning applications in financial risk, telecom analytics, and predictive modeling.
+            </p>
+        </header>
+
+        <section>
+            <div class="section-label">peer-reviewed</div>
+            <div class="pub-entry">
+                <h2>Use of Machine Learning Techniques to Create a Credit Score Model for Airtime Loans</h2>
+                <span class="pub-venue">Journal of Risk and Financial Management 2020 · Bernard Dushimimana, Yvonne Wambui, Timothy Lubega, Patrick E. McSharry</span>
+                <p>
+                    This paper analyzes over three million telecom micro-loans to develop machine learning models that predict
+                    default risk, showing that nonlinear models like Random Forests can quadruple the default rate a provider can
+                    tolerate while remaining profitable.
+                </p>
+                <div class="pub-links">
+                    <a href="https://www.mdpi.com/1911-8074/13/8/180" target="_blank" rel="noopener">paper</a>
+                    <a href="https://www.mdpi.com/1911-8074/13/8/180/pdf" target="_blank" rel="noopener">pdf</a>
+                </div>
+                <details class="citation">
+                    <summary>cite</summary>
+                    <pre>@article{dushimimana2020use,
+    title={Use of Machine Learning Techniques to Create a Credit Score Model for Airtime Loans},
+    author={Dushimimana, Bernard and Wambui, Yvonne and Lubega, Timothy and McSharry, Patrick E.},
+    journal={Journal of Risk and Financial Management},
+    volume={13},
+    number={8},
+    pages={180},
+    year={2020},
+    publisher={MDPI},
+    doi={10.3390/jrfm13080180}
+}</pre>
+                </details>
+            </div>
+        </section>
+
+        <footer>
+            <span>Updated 2026</span>
+            <span><a href="https://github.com/lubzo/lubzo.github.io">source of this page</a></span>
+        </footer>
+
+    </main>
+</body>
+
+</html>
