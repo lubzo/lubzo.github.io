@@ -373,16 +373,16 @@
                     <div class="tags"><span>[gemma]</span><span>[lora]</span><span>[marathi]</span><span>[peft]</span></div>
                     <p class="motivation">
                         <strong>Motivation: Why Reproduce with a Cleaned Dataset?</strong><br>
-                        The original study (Khade et al., CHiPSAL 2025) fine-tuned Gemma models on a Marathi translation of the original Stanford Alpaca 52k dataset. However, Stanford Alpaca contains documented quality issues: hallucinations, factually contradictory answers, flawed maths, truncated code syntax errors, and empty or degenerate outputs. When machine-translated into a low-resource language like Marathi, these errors compound into ungrammatical phrasing and malformed token structures.<br><br>
-                        <strong>Research Question:</strong> Does fine-tuning on a cleaned dataset (<a href="https://huggingface.co/datasets/unsloth/alpaca-cleaned" target="_blank" rel="noopener"><code>unsloth/alpaca-cleaned</code></a>) translated to Marathi prevent capability degradation on reasoning benchmarks or improve performance compared to the original paper?
+                        The original study (Khade et al., CHiPSAL 2025) fine-tuned Gemma models on a Marathi translation of the original Stanford Alpaca 52k dataset. However, Stanford Alpaca contains documented quality issues: hallucinations, factually contradictory answers, flawed maths, truncated code syntax errors, and empty outputs.<br><br>
+                        <strong>Research Question:</strong> Does fine-tuning on a cleaned dataset (<a href="https://huggingface.co/datasets/unsloth/alpaca-cleaned" target="_blank" rel="noopener"><code>alpaca-cleaned</code></a>) translated to Marathi improve performance compared to the original paper?
                     </p>
                     <div class="findings">
                         <strong>Findings:</strong>
                         <ul>
-                            <li><strong>Marathi Sentiment:</strong> In-language sentiment remained strong across the evaluated suite (85%-96% accuracy). Training on the cleaned dataset did not cause a sharp sentiment drop reported in the original paper for the newer Gemma 2 models, though base models already possessed strong initial multilingual sentiment understanding.</li>
-                            <li><strong>English Science Reasoning (ARC):</strong> Performance on complex English science reasoning (ARC-Challenge) declined across all evaluated models after Marathi adaptation. This indicates that dataset cleaning alone did not prevent performance loss on general source-language reasoning under our LoRA setup.</li>
-                            <li><strong>IndicXNLI (Inference):</strong> Scores across models remained consistently higher relative to the original paper's reported numbers, indicating better cross-lingual inference retention.</li>
-                            <li><strong>IndicCOPA (Causal Reasoning):</strong> Model accuracy hovered near 50% (the random chance baseline for a 2-choice task), showing that fine-tuning did not yield noticeable gains on this benchmark.</li>
+                            <li><strong>Marathi Sentiment:</strong> Sentiment remained strong across the evaluated suite (85%-96% accuracy). Training on the cleaned dataset did not cause a sharp sentiment drop reported in the original paper for the newer Gemma 2 models.</li>
+                            <li><strong>English Science Reasoning (ARC):</strong> Performance on complex English science reasoning (ARC-Challenge) declined across all evaluated models after Marathi adaptation. Cleaning the dataset did not prevent performance loss on reasoning under my LoRA setup.</li>
+                            <li><strong>IndicXNLI (Inference):</strong> Cross-lingual inference scores across models remained consistently higher relative to the original paper's reported numbers.</li>
+                            <li><strong>IndicCOPA (Causal Reasoning):</strong> Model accuracy remained around 50%. My fine-tuning did not yield noticeable gains on this benchmark.</li>
                         </ul>
                     </div>
                     <div class="entry-links">
