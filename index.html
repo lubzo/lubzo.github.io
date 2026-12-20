@@ -379,10 +379,10 @@
                     <div class="findings">
                         <strong>Findings:</strong>
                         <ul>
-                            <li><strong>Marathi Sentiment:</strong> Sentiment remained strong across the evaluated suite (85%-96% accuracy). Training on the cleaned dataset did not cause a sharp sentiment drop reported in the original paper for the newer Gemma 2 models.</li>
+                            <li><strong>IndicSentiment:</strong> Macro F1 for inmproved for 3 out of 4 gemma models (gemma-2-2b, gemma-2-2b-it, and gemma-2b-it) and only gemma-2b declined.</li>
                             <li><strong>English Science Reasoning (ARC):</strong> Performance on complex English science reasoning (ARC-Challenge) declined across all evaluated models after Marathi adaptation. Cleaning the dataset did not prevent performance loss on reasoning under my LoRA setup.</li>
-                            <li><strong>IndicXNLI (Inference):</strong> Cross-lingual inference scores across models remained consistently higher relative to the original paper's reported numbers.</li>
-                            <li><strong>IndicCOPA (Causal Reasoning):</strong> Model accuracy remained around 50%. My fine-tuning did not yield noticeable gains on this benchmark.</li>
+                            <li><strong>IndicXNLI (Inference):</strong> Cross-lingual inference scores across models remained consistently higher in comparison to the paper's results.</li>
+                            <li><strong>IndicCOPA (Causal Reasoning):</strong> No improvement in F1 was noted here and Model accuracy remained near ~49-57%.</li>
                         </ul>
                     </div>
                     <div class="entry-links">
